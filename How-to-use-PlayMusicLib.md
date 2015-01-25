@@ -49,7 +49,7 @@ Notice that `setOfflineOnly(boolean)` won't have any effect to the playlists cur
 If you have a `MusicTrackList` <em>(parent class or `Album`, `Playlist` and `Artist`)</em> you can simply use `getMusicTrackList()` to get all tracks inside the list.
 
 ``` java
-Album album = /* Load a album here */;
+Album album = /* Load an album here */;
 
 List<MusicTrack> list = album.getMusicTrackList();
 ```
