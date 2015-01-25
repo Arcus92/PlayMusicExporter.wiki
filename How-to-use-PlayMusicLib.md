@@ -82,5 +82,5 @@ By default the exporter will automaticly add ID3v1 and ID3v2.3 tags with the alb
 playMusicManager.setID3Enable(true); // Write ID3 
 playMusicManager.setID3EnableArtwork(true); // Write album artwork
 playMusicManager.setID3EnableFallback(true); // Write ID3v1 fallback
-playMusicManager.setID3v2Version(PlayMusicManager.ID3v2Version.ID3v23); // Set the ID3v2 sub version
+playMusicManager.setID3v2Version(ID3v2Version.ID3v23); // Set the ID3v2 sub version
 ```
