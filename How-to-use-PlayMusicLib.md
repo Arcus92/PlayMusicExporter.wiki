@@ -1,18 +1,18 @@
 You can use the PlayMusicLib module in your project. Notice that this module also requires my Framework module which contains general superuser and file functions.
 
 ## Example
-To use the PlayMusicLib you need to set up a `PlayMusicManager`. By running the `startUp()` method the `PlayMusicManager` search the PlayMusic data path, check for root access and connect to the PlayMusic database. If something fails this method will throw an exception. You  need to call the `startUp()` method at least one time successfully to use the library. 
+To use the PlayMusicLib you need to set up a `PlayMusicManager`. Simply run the `startUp()` method and the `PlayMusicManager` will automatically search the required PlayMusic data path, check for root access and connect to the PlayMusic database. If something fails this method will throw an exception <em>(`PlayMusicNotFoundException`, `NoSuperUserException` or `CouldNotOpenDatabaseException`)</em>. You  need to call the `startUp()` method at least one time successfully to use the library. 
 
 ``` java
 PlayMusicManager playMusicManager = new PlayMusicManager(appContext);
 
 try {
-    playMusicManager.startUp();
+    playMusicManagerException.startUp();
 } catch(PlayMusicNotFound e) {
     e.printStackTrace();
 } catch(NoSuperUserException e) {
     e.printStackTrace();
-} catch(CouldNotOpenDatabase e) {
+} catch(CouldNotOpenDatabaseException e) {
     e.printStackTrace();
 }
 ```
