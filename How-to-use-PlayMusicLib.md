@@ -1,6 +1,6 @@
 You can use the PlayMusicLib module in your project. Notice that this module also requires my Framework module which contains general superuser and file functions.
 
-## Example
+## Examples
 To use the PlayMusicLib you need to set up a `PlayMusicManager`. Simply run the `startUp()` method and the `PlayMusicManager` will automatically search the required PlayMusic data path, check for root access and connect to the PlayMusic database. If something fails this method will throw an exception <em>(`PlayMusicNotFoundException`, `NoSuperUserException` or `CouldNotOpenDatabaseException`)</em>. You  need to call the `startUp()` method at least one time successfully to use the library. 
 
 ``` java
@@ -73,3 +73,14 @@ if (playMusicManager.exportMusicTrack(musicTrack, filename)) {
 ```
 
 Notice that this function will hold the active thread as long as the export is in progress. This can take  up to 10 seconds so don't execute this on the main thread. 
+
+### Using ID3
+
+By default the exporter will automaticly add ID3v1 and ID3v2.3 tags with the album artwork to the MP3 files. You can disable ID3 completely or change the ID3v2 version. 
+
+``` java
+playMusicManager.setID3Enable(true); // Write ID3 
+playMusicManager.setID3EnableArtwork(true); // Write album artwork
+playMusicManager.setID3EnableFallback(true); // Write ID3v1 fallback
+playMusicManager.setID3v2Version(PlayMusicManager.ID3v2Version.ID3v23); // Set the ID3v2 sub version
+```
