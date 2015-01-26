@@ -7,8 +7,8 @@ To use the PlayMusicLib you need to set up a `PlayMusicManager`. Simply run the 
 PlayMusicManager playMusicManager = new PlayMusicManager(appContext);
 
 try {
-    playMusicManagerException.startUp();
-} catch(PlayMusicNotFound e) {
+    playMusicManager.startUp();
+} catch(PlayMusicNotFoundException e) {
     e.printStackTrace();
 } catch(NoSuperUserException e) {
     e.printStackTrace();
